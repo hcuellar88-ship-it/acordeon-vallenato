@@ -30,3 +30,5 @@ PLAN[2][1]='Escalas de {o} (afuera) y {i} (adentro). Acordes de {m}, {o}7 y {i} 
 PLAN[3][1]='Melodías simples: Estrellita e Himno a la alegría. Progresión {m} → {o}7 → {m}.';
 const _setTuning=setTuning;setTuning=id=>{_setTuning(id);renderScales();renderChords()};
 setTuning(TU.id);
+/* Actualización automática: al activarse una versión nueva, recarga una vez */
+if('serviceWorker' in navigator&&navigator.serviceWorker.controller){let rl=0;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!rl){rl=1;location.reload()}});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')navigator.serviceWorker.getRegistration().then(g=>g&&g.update()).catch(()=>{})})}
