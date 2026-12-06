@@ -23,6 +23,7 @@ const V=[['Paso 1','Primera clase de acordeón vallenato, explicación paso a pa
 const SONGS=[
 ['Mi hermano y yo','Los Hermanos Zuleta (acordeón: Emilianito Zuleta)','Paseo',4,'cOV8HgRUIIU','Escuela de Acordeón Ludin Marrugo',null,'el video no la indica','no confirmada','Paseo de tempo medio, frases repetitivas y acompañamiento sencillo.'],
 ['Una hoja en blanco','Los Diablitos (acordeón: Omar Geles)','Paseo romántico',4,'7drdT54km3o','David Daniel Acordeón','BbEbAb','','en Fa# según el tutorial (sin confirmar)','Lenta y melódica, con pocos adornos.'],
+['Matilde Lina','Leandro Díaz (compositor)','Paseo',4,'yXEcCjZsSHg','Matilde Lina (Tutorial acordeón)','BbEbAb','en Sib mayor, hilera de afuera','no confirmada','Paseo clásico y accesible; buen primer reto.'],
 ['La celosa','Carlos Vives (acordeón: Egidio Cuadrado)','Paseo',5,'k38hpFtr5ZE','José Víctor Escorcia','GCF','tocada en Do','no confirmada','Los pases de Egidio exigen agilidad.'],
 ['Ayer y hoy','Jean Carlos Centeno · La Combinación Vallenata','Paseo romántico',5,'ZLVdyxKU9SY','Harold Ortega','',  'el video no la indica','no confirmada','Melodía clara a tempo moderado.'],
 ['El invierno pasado','Jorge Celedón (acordeón: Jimmy Zambrano)','Paseo romántico',6,'c4maSaAaaaA','Academia Arte Sin Fronteras',null,'el video no la indica','no confirmada','Intro con adornos típicos de Zambrano.'],
