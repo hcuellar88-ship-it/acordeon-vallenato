@@ -156,10 +156,24 @@ ol.steps{padding-left:20px;margin:8px 0 0}ol.steps li{margin:4px 0}
 <style>
 table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-family:Archivo,sans-serif;font-size:15px}td:first-child{white-space:nowrap;font-weight:700}
 @media(max-width:600px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5.5em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:5em;margin-inline-start:-5.5em;font-weight:600;color:var(--mut)}#plan .stack td:first-child{padding-inline-start:0;font:800 18px Archivo,sans-serif}#plan .stack td:first-child::before{content:'Semana ';float:none;margin:0;width:auto;color:inherit}}
+.wk{border:1px solid var(--line);border-radius:16px;background:var(--card);margin-bottom:12px}
+.wk summary{list-style:none;cursor:pointer;padding:16px;display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:44px}.wk summary::-webkit-details-marker{display:none}
+.wk summary h3{margin:0;font-size:19px}.wk[open] summary{border-bottom:1px solid var(--line)}.pg{font-weight:700;color:var(--teal);white-space:nowrap}
+.wkb{padding:4px 16px 16px;max-width:80ch}.wkb h4{margin:16px 0 6px;font:800 16px Archivo,sans-serif}.wkb p{margin:6px 0}
+.rt{padding-left:20px;margin:0}.rt li{margin:3px 0}
+.exl{list-style:none;padding:0;margin:0;counter-reset:ex}.exl li{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.exl input{width:26px;height:26px;accent-color:var(--teal);flex:none;margin:0}.exl .tx{flex:1;cursor:pointer}
+.exl .go{flex:none;min-height:44px;font:600 14px "Source Sans 3",sans-serif;padding:0 12px;border-radius:10px;border:1.5px solid var(--red);color:var(--red);background:var(--card);display:inline-flex;align-items:center;text-decoration:none}
+.exl .done .tx{text-decoration:line-through;color:var(--mut)}.sig{background:var(--alt);border-radius:10px;padding:10px 12px;margin-top:12px!important}
+#wkp{font-weight:700}.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:8px 0 18px}.bar i{display:block;height:100%;background:var(--teal);transition:width .3s}
+#back{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:5;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:0 20px;box-shadow:0 4px 14px #0005}
 </style>
 <section class="band" id="plan"><div class="wrap">
 <h2>5. Plan de 8 semanas (20–30 min al día)</h2>
-<table class="stack"><thead><tr><th>Semana</th><th>Pitos (mano derecha)</th><th>Bajos (mano izquierda)</th><th>Meta</th></tr></thead><tbody id="planb"></tbody></table>
+<p style="max-width:75ch">Cada semana trae su meta, lo que debes entender, una rutina diaria de 20 minutos y los ejercicios en orden. Toca <b>▶ Practicar</b> para abrir el ejercicio animado y, al terminar, <b>↩ Volver a la semana</b>. Marca cada ejercicio cuando te salga limpio: tu avance se guarda en este teléfono.</p>
+<div id="wkp"></div>
+<div id="weeks"></div>
+<table hidden><tbody id="planb"></tbody></table>
 </div></section>
 
 <style>.aires{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.aire{border-top:4px solid var(--red);padding-top:12px}</style>
@@ -188,7 +202,9 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px 10p
 <p class="small mut">La distribución de pitos y bajos corresponde al estándar Sol‑Do‑Fa; las melodías de práctica (Estrellita, Himno a la alegría) son de dominio público. Las canciones vallenatas se aprenden con los tutoriales enlazados.</p>
 </div></section>
 
+<button id="back" hidden>↩ Volver</button>
 <script src="core.js"></script>
 <script src="content.js"></script>
 <script src="teoria.js"></script>
+<script src="weeks.js"></script>
 </body></html>
