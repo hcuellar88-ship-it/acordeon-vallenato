@@ -36,7 +36,7 @@ nav.scroll a{flex:none;color:#fff;text-decoration:none;border:1.5px solid #fffff
 <header class="band"><div class="wrap">
 <h1>Acordeón vallenato desde cero</h1>
 <p>Guía para acordeón diatónico de 3 hileras. Viene en <b>Sol‑Do‑Fa (GCF)</b>, la afinación más usada para aprender; si tu acordeón está en otra, elígela abajo y toda la guía se adapta: pitos, bajos y ejercicios.</p>
-<nav class="scroll" aria-label="Secciones"><a href="#teclado">Pitos</a><a href="#escalas">Escalas</a><a href="#acordes">Acordes</a><a href="#bajos">Bajos</a><a href="#plan">Plan 8 semanas</a><a href="#aires">Aires</a><a href="#videos">Clases en video</a><a href="#canciones">Vallenatos</a><a href="#consejos">Consejos</a></nav>
+<nav class="scroll" aria-label="Secciones"><a href="#teclado">Pitos</a><a href="#escalas">Escalas</a><a href="#acordes">Acordes</a><a href="#bajos">Bajos</a><a href="#tecnica">Terceras y sextas</a><a href="#plan">Plan 9 semanas</a><a href="#aires">Aires</a><a href="#videos">Clases en video</a><a href="#canciones">Vallenatos</a><a href="#consejos">Consejos</a></nav>
 <div class="start"><h3>Empieza aquí · hoy</h3><label class="afl">Afinación de tu acordeón<select class="afin" aria-label="Afinación de tu acordeón"></select></label><ol><li>Pon tu acordeón en la misma afinación (en el Rehber, con el botón de afinación).</li><li data-k="Escucha la escala de {m} en la animación.">Escucha la escala en la animación.</li><li>Repítela en tu acordeón, lento, tres veces.</li></ol><button id="go">▶ Empezar con la primera escala</button></div>
 </div></header>
 
@@ -47,7 +47,7 @@ nav.scroll a{flex:none;color:#fff;text-decoration:none;border:1.5px solid #fffff
 #kbsvg{width:100%;height:auto;display:block;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .btn circle{transition:fill .12s;cursor:pointer}.btn.on circle{fill:var(--ink)}.btn.on text{fill:var(--bg)}
 .btn:focus{outline:none}.btn:focus-visible circle{stroke:var(--ink);stroke-width:6}
-.board.playing .btn.dim{opacity:.3}
+.board.playing .btn.dim{opacity:.3}.btn{scroll-margin-top:210px;scroll-margin-bottom:24px}
 .ctrl{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .hud{position:sticky;top:0;z-index:1;background:var(--card);padding:8px 0 10px}
@@ -153,6 +153,31 @@ ol.steps{padding-left:20px;margin:8px 0 0}ol.steps li{margin:4px 0}
 </div>
 </div></section>
 
+<section class="band" id="tecnica"><div class="wrap th">
+<div>
+<h2>5. Terceras, sextas y pentatónica</h2>
+<p>Las escalas no son solo calentamiento: de ellas salen los adornos y los pases. Cuando tocas <b>dos pitos a la vez</b> (dobles notas), empiezas a sonar como acordeonero.</p>
+<ul class="rules">
+<li><b>Tercera:</b> dos notas separadas por una nota de la escala. <span data-k="Ej.: {m} y {m3}.">Ej.: Do y Mi.</span> En el diatónico, dos botones contiguos con el mismo fuelle suelen darla.</li>
+<li><b>Ojo:</b> no siempre. <span data-k="En el medio, abriendo, los botones 4 y 5 dan {m6} y {m7}: una segunda, no una tercera.">En el medio, abriendo, los botones 4 y 5 dan una segunda.</span></li>
+<li><b>Sexta:</b> la tercera invertida. Cerrando, saltar un botón en la misma hilera da una sexta.</li>
+<li><b>Pentatónica:</b> la escala de 5 notas (sin la 4.ª ni la 7.ª). Es la base de muchos adornos; la mayor y su menor relativa usan los mismos botones.</li>
+</ul>
+<h3 style="margin-top:20px">Toca y mira cada ejercicio</h3>
+<div class="escx" id="tecx"></div>
+</div>
+<div>
+<h3>Entender la canción, no copiarla</h3>
+<p>Antes de copiar botones de un tutorial, hazte tres preguntas:</p>
+<ol class="rules">
+<li><b>¿En qué hilera vive la canción?</b> <span data-k="Si casi todas las notas salen de la fila del medio, está en {m}; si salen de la de afuera, en {o}.">Fíjate de qué hilera salen casi todas las notas.</span></li>
+<li><b>¿Qué bajo acompaña cada frase?</b> <span data-k="Cerrando en el par {m}/{o} es el acorde de {m}; abriendo, el de {o}; el par {i}/{m} da {i}.">Cada par de bajos te dice el acorde.</span></li>
+<li><b>¿El adorno va en terceras o en sextas?</b> Dos pitos contiguos son terceras; saltando uno, sextas.</li>
+</ol>
+<p><span data-k="Anota la intro como «{m} – {o} – {m}, terceras bajando», no como una lista de números.">Anota la intro con acordes y tipo de adorno, no como una lista de números.</span> Así, cuando el tutorial cambia un botón, sabes por qué, y puedes tocar la misma idea en otra posición o en otro tono.</p>
+</div>
+</div></section>
+
 <style>
 table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-family:Archivo,sans-serif;font-size:15px}td:first-child{white-space:nowrap;font-weight:700}
 @media(max-width:600px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5.5em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:5em;margin-inline-start:-5.5em;font-weight:600;color:var(--mut)}#plan .stack td:first-child{padding-inline-start:0;font:800 18px Archivo,sans-serif}#plan .stack td:first-child::before{content:'Semana ';float:none;margin:0;width:auto;color:inherit}}
@@ -169,7 +194,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px 10p
 #back{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:5;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:0 20px;box-shadow:0 4px 14px #0005}
 </style>
 <section class="band" id="plan"><div class="wrap">
-<h2>5. Plan de 8 semanas (20–30 min al día)</h2>
+<h2>6. Plan de 9 semanas (20–30 min al día)</h2>
 <p style="max-width:75ch">Cada semana trae su meta, lo que debes entender, una rutina diaria de 20 minutos y los ejercicios en orden. Toca <b>▶ Practicar</b> para abrir el ejercicio animado y, al terminar, <b>↩ Volver a la semana</b>. Marca cada ejercicio cuando te salga limpio: tu avance se guarda en este teléfono.</p>
 <div id="wkp"></div>
 <div id="weeks"></div>
@@ -178,26 +203,26 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px 10p
 
 <style>.aires{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.aire{border-top:4px solid var(--red);padding-top:12px}</style>
 <section class="band alt" id="aires"><div class="wrap">
-<h2>6. Los cuatro aires del vallenato</h2>
+<h2>7. Los cuatro aires del vallenato</h2>
 <div class="aires" id="airesl"></div>
 </div></section>
 
 <style>.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}.vid{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;min-height:44px}.vid:hover{border-color:var(--red)}.vid b{display:block;font-family:Archivo,sans-serif;margin-bottom:4px}.vid span{font-size:14px;color:var(--mut)}.song span{display:block;margin-top:3px}.song .af b{display:inline;color:var(--ink);font-family:inherit;margin:0}.song em{font-style:normal}.vid .ok{color:var(--teal);font-weight:700}.vid .warn{color:var(--goldt);font-weight:700}.vid .tag{display:inline-block;color:var(--red);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}</style>
 <section class="band" id="videos"><div class="wrap">
-<h2>7. Clases en video, en orden</h2>
+<h2>8. Clases en video, en orden</h2>
 <p class="mut">Se abren en YouTube. Sigue el orden: postura, escalas, bajos y acordes. Cada canal numera los botones a su manera: al empezar, quédate con uno solo. El de escalas (paso 2) y el de bajos básicos (primer video del paso 3) son del mismo profesor.</p>
 <div class="vids" id="vl"></div>
 </div></section>
 
 <section class="band alt" id="canciones"><div class="wrap">
-<h2>8. Tutoriales de vallenatos</h2>
+<h2>9. Tutoriales de vallenatos</h2>
 <p class="mut">Ordenadas de menor a mayor complejidad. Cada una indica la afinación del acordeón en la grabación original y la del tutorial. Si no coincide con la tuya, los números de botón sirven igual, pero sonará en otro tono.</p>
 <div class="vids" id="sl"></div>
 </div></section>
 
 <style>.tips{columns:2 320px;column-gap:40px}.tips li{break-inside:avoid;margin-bottom:10px}</style>
 <section class="band" id="consejos"><div class="wrap">
-<h2>9. Consejos para tu acordeón MIDI</h2>
+<h2>10. Consejos para tu acordeón MIDI</h2>
 <ul class="tips" id="tipsl"></ul>
 <p class="small mut">La distribución de pitos y bajos corresponde al estándar Sol‑Do‑Fa; las melodías de práctica (Estrellita, Himno a la alegría) son de dominio público. Las canciones vallenatas se aprenden con los tutoriales enlazados.</p>
 </div></section>
@@ -207,4 +232,5 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px 10p
 <script src="content.js"></script>
 <script src="teoria.js"></script>
 <script src="weeks.js"></script>
+<script src="tecnica.js"></script>
 </body></html>
