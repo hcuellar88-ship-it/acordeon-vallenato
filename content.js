@@ -30,6 +30,7 @@ const SONGS=[
 ['Realízame mis sueños','Binomio de Oro (acordeón: Israel Romero)','Paseo romántico',6,'5q2w_6T7t58','Carlos Rey Music',null,'el video no la indica','no confirmada','Intro y pases melódicos largos.'],
 ['Me vas a extrañar','Binomio de Oro (acordeón: Israel Romero)','Paseo romántico',6,'OsaaN1pgq-s','Carlos Rey Music',null,'el video no la indica','no confirmada','Intro reconocible con cambios de hilera.'],
 ['No pude olvidarte','Binomio de Oro (acordeón: Israel Romero)','Paseo romántico',6,'xL3QlV3xgZo','David Daniel Acordeón',null,'no la indica; ese canal suele enseñar en 5 letras','no confirmada','Fraseo lento pero con pases ornamentados.'],
+['Cómo te olvido','Binomio de Oro (voz: Jean Carlos Centeno) · compositor: Luis Egurrola','Paseo romántico',6,'qWvnRta5gJg','Nota A Nota',null,'el video no la indica','en Fa mayor, con acordeón Do‑Fa‑Sib (según El Profe Durán)','Intro y pases con adornos; el tutorial la explica nota a nota.'],
 ['Muere una flor','Binomio de Oro (acordeón: Israel Romero)','Paseo romántico',7,'v5xEaLCCNRc','FZ Academia Vallenato',null,'el video no la indica','no confirmada','Intro y pases rápidos y adornados.'],
 ['Olvídala','Binomio de Oro (acordeón: Israel Romero)','Paseo romántico',8,'g6d7SBZtxlA','Carlos Rey Music',null,'el video no la indica','no confirmada','Para semiavanzados: la intro imita un piano.']];
 const tn=id=>(TUN.find(t=>t.id===id)||{n:id}).n;
