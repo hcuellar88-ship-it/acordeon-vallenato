@@ -40,27 +40,32 @@
 <div class="kbbox"><svg id="kbsvg" role="group" aria-label="Teclado de 31 pitos"></svg></div>
 <div class="hud">
 <div class="col">
-<div class="seg ink dirseg" role="group" aria-label="Dirección del fuelle"><button data-dir="c" aria-pressed="true">▸◂ Cerrando</button><button data-dir="a" aria-pressed="false">◂ ▸ Abriendo</button></div>
+<div class="seg ink dirseg" role="group" aria-label="Dirección del fuelle"><button data-dir="c" aria-pressed="true">▸◂ Cierra</button><button data-dir="a" aria-pressed="false">◂▸ Abre</button></div>
 </div>
 <div class="col">
 <div class="now" id="now" aria-live="polite">—</div>
 <div class="fuelle" id="fu" data-d="c" aria-hidden="true"><span id="fut">▸◂ Cerrando<small>empuja</small></span></div>
-<div class="dir" id="dir">Toca un pito o reproduce un ejercicio</div>
-<label id="spdl">Velocidad <span><b id="bpm">80</b> pulsos/min</span><input id="spd" type="range" min="50" max="140" value="80"></label>
+<div class="dir" id="dir">Toca un pito o pulsa ▶</div>
+<div class="lh" id="lh" hidden aria-label="Mano izquierda"><span id="lhb">Bajo</span><span id="lha">Acorde</span></div>
+<label class="spdl">Tempo <span><b id="bpm">80</b> pulsos/min</span><input id="spd" class="spd" type="range" min="40" max="140" value="80" aria-label="Tempo en pulsos por minuto"></label>
+<div class="tgs"><button class="tg" data-tg="met" aria-pressed="true">Metrónomo</button><button class="tg" data-tg="loop" aria-pressed="false">Bucle</button><button class="tg" id="lhm" aria-pressed="false">Mano izq.: no</button></div>
 </div>
 <div class="col">
 <ol class="steps" id="tip"></ol>
-<p class="hint">¿No suena? En el iPhone quita el modo silencio y sube el volumen.</p>
+<button class="lnk tipmore" id="tipmore" hidden>Ver todos los consejos</button>
+<p class="hint" id="sndhint">¿No suena? En el iPhone quita el modo silencio y sube el volumen.</p>
 </div>
 </div>
 </div>
 <div class="dock"><select id="ex" aria-label="Ejercicio"></select><button id="play" class="cta">▶ Reproducir</button></div>
+<dialog id="tipdlg" class="dlg" aria-labelledby="tipdt"><h2 id="tipdt">Consejos</h2><ol class="rules" id="tipall"></ol><form method="dialog"><button class="cta">Cerrar</button></form></dialog>
 </div>
 
 <div class="mode" id="p-acordes" role="tabpanel" aria-labelledby="m-acordes" hidden>
 <div class="stage stage-ch">
 <div id="pnow" aria-live="polite">—</div>
-<p class="chinfo" id="chinfo">Toca un acorde para oírlo con su bajo, o reproduce una progresión.</p>
+<p class="chinfo" id="chinfo">Toca un acorde para oírlo con su bajo, o reproduce una progresión (cada acorde dura 2 pulsos).</p>
+<div class="ctl"><label class="spdl">Tempo <span><b id="bpmc">60</b> pulsos/min</span><input id="spdc" class="spd" type="range" min="40" max="120" value="60" aria-label="Tempo de la progresión"></label><div class="tgs"><button class="tg" data-tg="met" aria-pressed="true">Metrónomo</button><button class="tg" data-tg="loop" aria-pressed="false">Bucle</button></div></div>
 <div class="chg" id="chl"></div>
 </div>
 <div class="dock"><select id="prog" aria-label="Progresión"></select><button id="pplay" class="cta">▶ Tocar progresión</button></div>
@@ -70,13 +75,15 @@
 <div class="stage stage-bass">
 <div class="bass" id="bass" aria-label="12 bajos: arriba el acorde, abajo su bajo"></div>
 <div class="hud">
-<div class="seg ink dirseg" role="group" aria-label="Dirección del fuelle para los bajos"><button data-dir="c" aria-pressed="true">▸◂ Cerrando</button><button data-dir="a" aria-pressed="false">◂ ▸ Abriendo</button></div>
+<div class="seg ink dirseg" role="group" aria-label="Dirección del fuelle para los bajos"><button data-dir="c" aria-pressed="true">▸◂ Cierra</button><button data-dir="a" aria-pressed="false">◂▸ Abre</button></div>
+<label class="spdl">Tempo <span><b id="bpmb">70</b> pulsos/min</span><input id="spdb" class="spd" type="range" min="40" max="140" value="70" aria-label="Tempo del bajeo"></label>
+<div class="tgs"><button class="tg" data-tg="met" aria-pressed="true">Metrónomo</button></div>
 <div class="beats" id="beats"></div>
 <div class="dir" id="rdir" aria-live="polite">—</div>
-<p class="hint">Cada par: arriba el acorde (borde oro), abajo su bajo. Debajo de la nota, lo que suena abriendo.</p>
+<p class="hint">El bajeo se repite hasta que lo detengas. Columna izquierda: bajos principales; derecha: auxiliares. Cada par: arriba el acorde (borde oro), abajo su bajo; debajo de la nota, lo que suena abriendo.</p>
 </div>
 </div>
-<div class="dock"><select id="aire" aria-label="Aire"><option value="paseo">Paseo (2/4 o 4/4) · bajo–acorde</option><option value="merengue">Merengue (6/8) · bajo–acorde–acorde</option><option value="puya">Puya (6/8, muy rápido) · bajo–acorde–acorde</option><option value="son">Son (2/4, lento, bajo marcado)</option></select><button id="rplay" class="cta">▶ Bajear</button></div>
+<div class="dock"><select id="aire" aria-label="Aire"><option value="paseo">Paseo (2/4) · bajo–acorde</option><option value="merengue">Merengue (6/8) · bajo–acorde–acorde</option><option value="puya">Puya (6/8, muy rápido) · bajo–acorde–acorde</option><option value="son">Son (2/4, lento, bajo marcado)</option></select><button id="rplay" class="cta">▶ Bajear</button></div>
 </div>
 </section>
 
@@ -84,7 +91,7 @@
 <section class="view" id="v-aprender" data-view="aprender" aria-labelledby="t-aprender" hidden>
 <h1 class="sr-only" id="t-aprender" tabindex="-1">Aprender</h1>
 <div class="seg chips" role="tablist" aria-label="Temas" data-group="aprender">
-<button role="tab" data-sub="pitos">Pitos</button><button role="tab" data-sub="escalas">Escalas</button><button role="tab" data-sub="acordes">Acordes</button><button role="tab" data-sub="bajos">Bajos</button><button role="tab" data-sub="tecnica">Terceras y sextas</button><button role="tab" data-sub="aires">Aires</button>
+<button role="tab" data-sub="pitos">Pitos</button><button role="tab" data-sub="escalas">Escalas</button><button role="tab" data-sub="acordes">Acordes</button><button role="tab" data-sub="bajos">Bajos</button><button role="tab" data-sub="tecnica">Terceras y sextas</button><button role="tab" data-sub="aires">Aires</button><button role="tab" data-sub="tutoriales">Tutoriales</button>
 </div>
 
 <div class="sub" data-sub="pitos" role="tabpanel">
@@ -92,7 +99,7 @@
 <p>El diatónico suena distinto según el fuelle: <b>cerrando</b> (empujando) da una nota y <b>abriendo</b> (halando), otra.</p>
 <p><span data-k="La hilera de afuera está en {o}, la del medio en {m} y la de adentro, junto al fuelle, en {i}.">La hilera de afuera está en Sol, la del medio en Do y la de adentro, junto al fuelle, en Fa.</span> El botón 1 es el más cercano a tu barbilla.</p>
 <div class="legend"><span><i style="border-color:var(--row-o)"></i><b data-k="Afuera · {o} (10)">Afuera</b></span><span><i style="border-color:var(--row-m)"></i><b data-k="Medio · {m} (11)">Medio</b></span><span><i style="border-color:var(--row-i)"></i><b data-k="Adentro · {i} (10)">Adentro</b></span></div>
-<p class="small mut">Distribución estándar tipo Hohner, trasladada a la afinación que elijas. Compara cada pito de tu Rehber con este mapa; si alguno no coincide, guíate por tu instrumento.</p>
+<p class="small mut">Distribución estándar tipo Hohner, trasladada a la afinación que elijas. Abre el teclado y compara cada pito de tu Rehber con ese mapa; si alguno no coincide, guíate por tu instrumento.</p>
 <button class="cta" data-practice="pitos">▶ Abrir el teclado</button>
 </div>
 
@@ -106,9 +113,9 @@
 <ul class="rules">
 <li>El patrón es igual en las tres hileras: botón 2 cerrando y abriendo, botón 3 cerrando y abriendo, botón 4 cerrando y abriendo.</li>
 <li><b>Ojo con el botón 5:</b> se invierte. La 7.ª nota sale <b>abriendo</b> y la 8.ª <b>cerrando</b>.</li>
-<li>La misma escala se repite tres botones más abajo (botones 5 a 9): es la 2.ª octava.</li>
+<li><b>2.ª octava (botones 5 a 9): el patrón cambia.</b> Cerrando, las notas se repiten cada 3 botones; abriendo, cada 4. Sube así: 5 cerrando, 6 abriendo, 6 cerrando, 7 abriendo, 7 cerrando, 8 abriendo, 9 abriendo y 8 cerrando. Cada nota abriendo está un botón más abajo que en la 1.ª octava.</li>
 <li><span data-k="La escala menor relativa ({m6} menor) usa las mismas notas que {m}, pero empieza en {m6}.">La escala menor relativa usa las mismas notas que la mayor.</span></li>
-<li>Practica cada escala subiendo y bajando 5 veces, primero a 60 pulsos por minuto, sin cortar el sonido al cambiar el fuelle.</li>
+<li>Practica cada escala subiendo y bajando 5 veces con el metrónomo: primero a 50 pulsos por minuto, luego a 60, sin cortar el sonido al cambiar el fuelle. Dedos: índice 2, medio 3, anular 4, meñique 5.</li>
 </ul>
 <h3>El patrón, nota por nota</h3>
 <div class="tablewrap"><table class="esct"><thead><tr><th>Grado</th><th>Botón</th><th>Fuelle</th><th>Afuera</th><th>Medio</th><th>Adentro</th><th>Paso</th></tr></thead><tbody id="escb"></tbody></table></div>
@@ -127,9 +134,11 @@
 <div class="sub" data-sub="bajos" role="tabpanel" hidden>
 <h2>Los bajos: la mano izquierda</h2>
 <p>Tu acordeón tiene 12 bajos en dos hileras de 6. Van en pares: arriba el <b>acorde</b>, ya armado (a contratiempo), y abajo su <b>bajo</b> (nota grave, en el tiempo fuerte). También cambian con el fuelle.</p>
-<p class="small mut"><span data-k="Distribución estándar tipo Hohner: {o}/{o5}, {m}/{o} y {i}/{m} en una hilera; {m3}/{m6} m, {m6}/{o5} m y {i4} en la otra.">Distribución estándar tipo Hohner.</span> Algunos acordeones hechos a pedido cambian; compruébalo tocando cada bajo.</p>
+<p class="small mut"><span data-k="Distribución estándar tipo Hohner: {o}/{o5}, {m}/{o} y {i}/{m} en una hilera (los principales); {m3}/{m6} m, {m6}/{o5} m y {i4} en la otra (auxiliares).">Distribución estándar tipo Hohner.</span></p>
+<p><b>Ubícalos en tu Rehber.</b> En la pantalla, la columna izquierda son los bajos principales y la derecha los auxiliares. Qué hilera queda junto al fuelle y si el acorde va encima o debajo de su bajo cambia según el fabricante: <span data-k="busca el botón que da {m} cerrando y {o} abriendo; ese es tu botón base y el resto se ordena alrededor.">busca tu botón base tocando cada bajo.</span> La mano izquierda usa el dedo medio para el bajo y el índice para el acorde. El botón de aire está en este lado y se pulsa con el pulgar izquierdo.</p>
+<p><b>El fuelle manda.</b> El fuelle es uno solo para las dos manos: si la derecha abre, cada bajo da su nota abriendo. Por eso el mismo botón da <span data-k="{m} cerrando y {o} abriendo">la tónica cerrando y la dominante abriendo</span>. Si el acorde que necesitas no existe en esa dirección, usa uno vecino: <span data-k="abriendo no hay {i}, pero sí {m2} menor (botón {m6}/{m2} m).">abriendo, por ejemplo, se cambia el IV por el ii menor.</span></p>
 <h3>Ejercicio de bajeo</h3>
-<p><span data-k="Dos compases &lt;b&gt;cerrando&lt;/b&gt; en {m} y dos &lt;b&gt;abriendo&lt;/b&gt; en {o}, con los mismos botones.">Dos compases cerrando y dos abriendo, con los mismos botones.</span> Es el movimiento base de casi todo paseo. Empieza lento; en las grabaciones va bastante más rápido.</p>
+<p><span data-k="Dos compases &lt;b&gt;cerrando&lt;/b&gt; en {m} y dos &lt;b&gt;abriendo&lt;/b&gt; en {o}, con los mismos botones.">Dos compases cerrando y dos abriendo, con los mismos botones.</span> Es el movimiento base de casi todo paseo. Empieza lento, con el metrónomo; en las grabaciones va bastante más rápido.</p>
 <div class="list" id="airl"></div>
 <button class="cta alt" data-practice="bajos">Ver los 12 bajos</button>
 </div>
@@ -142,8 +151,8 @@
 <h3>Qué es cada cosa</h3>
 <ul class="rules">
 <li><b>Tercera:</b> dos notas separadas por una nota de la escala. <span data-k="Ej.: {m} y {m3}.">Ej.: Do y Mi.</span> En el diatónico, dos botones contiguos con el mismo fuelle suelen darla.</li>
-<li><b>Ojo:</b> no siempre. <span data-k="En el medio, abriendo, los botones 4 y 5 dan {m6} y {m7}: una segunda, no una tercera.">En el medio, abriendo, los botones 4 y 5 dan una segunda.</span></li>
-<li><b>Sexta:</b> la tercera invertida. Cerrando, saltar un botón en la misma hilera da una sexta.</li>
+<li><b>Ojo:</b> no siempre. <span data-k="Cerrando, los botones 1‑2, 4‑5 y 7‑8 del medio dan {m5} y {m}: una cuarta. Abriendo, los botones 4 y 5 dan {m6} y {m7}: una segunda.">Cerrando, los botones 1‑2 y 4‑5 dan una cuarta; abriendo, los 4 y 5 dan una segunda.</span></li>
+<li><b>Sexta:</b> la tercera invertida. Cerrando, saltar un botón en la misma hilera da una sexta, <b>salvo si empiezas en el botón de la tónica</b> <span data-k="(2, 5 u 8 del medio): ahí da una quinta, {m}‑{m5}.">(2, 5 u 8): ahí da una quinta.</span></li>
 <li><b>Pentatónica:</b> la escala de 5 notas (sin la 4.ª ni la 7.ª). Es la base de muchos adornos; la mayor y su menor relativa usan los mismos botones.</li>
 </ul>
 <h3>Entender la canción, no copiarla</h3>
@@ -151,7 +160,7 @@
 <ol class="rules">
 <li><b>¿En qué hilera vive la canción?</b> <span data-k="Si casi todas las notas salen de la fila del medio, está en {m}; si salen de la de afuera, en {o}.">Fíjate de qué hilera salen casi todas las notas.</span></li>
 <li><b>¿Qué bajo acompaña cada frase?</b> <span data-k="Cerrando en el par {m}/{o} es el acorde de {m}; abriendo, el de {o}; el par {i}/{m} da {i}.">Cada par de bajos te dice el acorde.</span></li>
-<li><b>¿El adorno va en terceras o en sextas?</b> Dos pitos contiguos son terceras; saltando uno, sextas.</li>
+<li><b>¿El adorno va en terceras o en sextas?</b> Dos pitos contiguos suelen ser terceras; saltando uno, sextas o quintas: la sexta suena “dulce” y la quinta, “hueca”.</li>
 </ol>
 <p><span data-k="Anota la intro como «{m} – {o} – {m}, terceras bajando», no como una lista de números.">Anota la intro con acordes y tipo de adorno, no como una lista de números.</span> Así, cuando el tutorial cambia un botón, sabes por qué, y puedes tocar la misma idea en otra posición o en otro tono.</p>
 </div>
@@ -159,6 +168,12 @@
 <div class="sub" data-sub="aires" role="tabpanel" hidden>
 <h2>Los cuatro aires del vallenato</h2>
 <div class="aires" id="airesl"></div>
+</div>
+
+<div class="sub" data-sub="tutoriales" role="tabpanel" hidden>
+<h2>Cómo leer un tutorial de YouTube</h2>
+<ol class="rules" id="tutl"></ol>
+<p class="mut small">Cada canal numera a su manera: al empezar, quédate con uno solo.</p>
 </div>
 </section>
 
@@ -169,7 +184,7 @@
 <button role="tab" data-sub="vallenatos">Vallenatos</button><button role="tab" data-sub="clases">Clases en video</button>
 </div>
 <div class="sub" data-sub="vallenatos" role="tabpanel">
-<p class="lede">De menor a mayor dificultad. Cada una indica la afinación de la grabación y la del tutorial. Si no coincide con la tuya, los números de botón sirven igual, pero sonará en otro tono.</p>
+<p class="lede">De menor a mayor dificultad. Cada una indica la afinación de la grabación y la del tutorial. Si no coincide con la tuya, los números de botón sirven igual; para tocar junto al video, pon tu Rehber en la afinación del tutorial (Aprender › Tutoriales).</p>
 <div class="vids" id="sl"></div>
 </div>
 <div class="sub" data-sub="clases" role="tabpanel" hidden>
@@ -214,6 +229,7 @@
 <script src="core.js"></script>
 <script src="content.js"></script>
 <script src="teoria.js"></script>
+<script src="plan.js"></script>
 <script src="weeks.js"></script>
 <script src="tecnica.js"></script>
 <script src="app.js"></script>
