@@ -68,3 +68,5 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 
 setMode(sget('modo'));upTun();renderLaunch();
 {const h=location.hash.slice(1),t=sget('tab'),v=VIEWS.includes(h)?h:VIEWS.includes(t)?t:'plan';if(h!==v)history.replaceState(null,'','#'+v);show(v,{keep:1})}
+/* Módulo del acordeón MIDI (se carga al final) */
+{const s=document.createElement('script');s.src='midi.js';document.body.appendChild(s)}
