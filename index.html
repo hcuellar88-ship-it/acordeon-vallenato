@@ -1,106 +1,108 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Acordeón vallenato desde cero</title>
-<meta name="theme-color" content="#b3122e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Acordeón"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Acordeón vallenato</title>
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#A8162E">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#4A1220">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Acordeón"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-<style>
-/* VOICE: maestro paciente de Valledupar, claro y práctico
-   IDEA: el teclado del acordeón como tablero de práctica vivo
-   PICTURE: los 31 pitos dibujados, que suenan y se iluminan al tocar
-   COLOUR and TYPE: rojo acordeón, nácar, dorado; Archivo + Source Sans
-   LAYOUT: empieza aquí, teclado, bajos, plan, aires, videos */
-:root{color-scheme:light;--bg:#fbfaf7;--ink:#1c1416;--mut:#6b5d5f;--red:#b3122e;--gold:#c98a00;--goldt:#8a5f00;--teal:#0f766e;--card:#fff;--line:#e7dfdb;--pearl:#fffdf8;--alt:#f3eee9}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#141012;--ink:#f3ece8;--mut:#b8aaa7;--red:#e2405a;--gold:#f0b429;--goldt:#f0b429;--teal:#2bb3a6;--card:#1e181a;--line:#3a2f31;--pearl:#2a2224;--alt:#1a1517}}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
-h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
-h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:20px}
-.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}.alt{background:var(--alt)}
-a{color:var(--red)}.mut{color:var(--mut)}.small{font-size:14px}
-button,select{font:600 16px "Source Sans 3",sans-serif;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;cursor:pointer}
-button,.btn,.bb{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.scroll{overflow-x:auto;display:flex;gap:8px;white-space:nowrap}html{scroll-padding-top:72px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css"></head><body>
 
-<style>
-header{background:#b3122e;color:#fff;padding-top:max(clamp(28px,4vw,64px),env(safe-area-inset-top))}header h1{font-size:clamp(32px,5vw,52px);max-width:18ch}
-header p{max-width:62ch;margin:0 0 18px;opacity:.95}
-nav.scroll a{flex:none;color:#fff;text-decoration:none;border:1.5px solid #ffffff66;border-radius:999px;padding:10px 14px;font-weight:600}
-.start{background:var(--card);color:var(--ink);border-radius:16px;padding:18px;margin-top:20px;max-width:640px}
-.start ol{margin:6px 0 12px;padding-left:22px}.afl{display:grid;gap:4px;font-weight:600;font-size:15px;margin:4px 0 8px}.afl select{max-width:100%}.start button{background:#b3122e;color:#fff;border-color:#b3122e}
-</style>
-<header class="band"><div class="wrap">
-<h1>Acordeón vallenato desde cero</h1>
-<p>Guía para acordeón diatónico de 3 hileras. Viene en <b>Sol‑Do‑Fa (GCF)</b>, la afinación más usada para aprender; si tu acordeón está en otra, elígela abajo y toda la guía se adapta: pitos, bajos y ejercicios.</p>
-<nav class="scroll" aria-label="Secciones"><a href="#teclado">Pitos</a><a href="#escalas">Escalas</a><a href="#acordes">Acordes</a><a href="#bajos">Bajos</a><a href="#tecnica">Terceras y sextas</a><a href="#plan">Plan 9 semanas</a><a href="#aires">Aires</a><a href="#videos">Clases en video</a><a href="#canciones">Vallenatos</a><a href="#consejos">Consejos</a></nav>
-<div class="start"><h3>Empieza aquí · hoy</h3><label class="afl">Afinación de tu acordeón<select class="afin" aria-label="Afinación de tu acordeón"></select></label><ol><li>Pon tu acordeón en la misma afinación (en el Rehber, con el botón de afinación).</li><li data-k="Escucha la escala de {m} en la animación.">Escucha la escala en la animación.</li><li>Repítela en tu acordeón, lento, tres veces.</li></ol><button id="go">▶ Empezar con la primera escala</button></div>
+<header class="top"><div class="top-in">
+<button id="back" hidden>‹ Volver</button>
+<span class="ttl" id="ttl" aria-hidden="true">Plan</span>
+<button id="donebtn" hidden aria-pressed="false">Marcar hecho</button>
+<label class="tchip" title="Afinación de tu acordeón"><span class="lbl">Afinación</span> <span id="tuncode">GCF</span> ▾<select class="afin" aria-label="Afinación de tu acordeón"></select></label>
 </div></header>
 
-<style>
-.kb{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px;align-items:start}
-@media(max-width:900px){.kb{grid-template-columns:minmax(0,1fr)}.kb>.side{order:-1}}
-.board{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px}
-#kbsvg{width:100%;height:auto;display:block;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.btn circle{transition:fill .12s;cursor:pointer}.btn.on circle{fill:var(--ink)}.btn.on text{fill:var(--bg)}
-.btn:focus{outline:none}.btn:focus-visible circle{stroke:var(--ink);stroke-width:6}
-.board.playing .btn.dim{opacity:.3}.btn{scroll-margin-top:210px;scroll-margin-bottom:24px}
-.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.hud{position:sticky;top:0;z-index:1;background:var(--card);padding:8px 0 10px}
-.now{font:800 clamp(30px,5vw,44px)/1 Archivo,sans-serif;margin:2px 0 8px}
-.fuelle{height:46px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;background:repeating-linear-gradient(90deg,#00000000 0 12px,#00000033 12px 14px) #b3122e;transition:width .25s ease;width:62%}
-.fuelle[data-d=a]{background-color:#0f766e;width:100%}
-.dir{font-weight:600;margin-top:6px;min-height:1.5em}
-#spdl{display:block}#spd{width:100%;min-height:44px;accent-color:var(--red)}
-ol.steps{padding-left:20px;margin:8px 0 0}ol.steps li{margin:4px 0}
-.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;margin-top:8px}.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;border:3px solid;vertical-align:-2px;margin-right:4px}
-.note{font-size:14px;background:var(--alt);border-radius:10px;padding:8px 12px;margin-top:10px}
-</style>
-<section class="band" id="teclado"><div class="wrap">
-<h2>1. Los pitos: cada botón da dos notas</h2>
-<p class="mut" style="max-width:70ch">El acordeón diatónico suena distinto según el fuelle: <b>cerrando</b> (empujando) da una nota y <b>abriendo</b> (halando) da otra. <span data-k="La hilera de afuera está en {o}, la del medio en {m} y la de adentro, junto al fuelle, en {i}.">La hilera de afuera está en Sol, la del medio en Do y la de adentro, junto al fuelle, en Fa.</span> El botón 1 es el más cercano a tu barbilla.</p>
-<div class="kb">
-<div class="board" id="board">
-<label class="afl small">Afinación<select class="afin" aria-label="Afinación"></select></label>
-<div class="hud" aria-live="polite">
-<div class="ctrl seg" role="group" aria-label="Dirección del fuelle" style="margin-top:0"><button data-dir="c" aria-pressed="true">Cerrando (empujar)</button><button data-dir="a" aria-pressed="false">Abriendo (halar)</button></div>
-<div class="now" id="now">—</div>
-<div class="fuelle" id="fu" data-d="c"><span id="fut">▸◂ CERRANDO · empuja</span></div>
-<div class="dir" id="dir">Toca un pito o reproduce un ejercicio</div>
-</div>
-<svg id="kbsvg" role="group" aria-label="Teclado de 31 pitos en Sol Do Fa"></svg>
-<div class="legend"><span><i style="border-color:var(--gold)"></i><b data-k="Afuera · {o} (10)">Afuera</b></span><span><i style="border-color:var(--red)"></i><b data-k="Medio · {m} (11)">Medio</b></span><span><i style="border-color:var(--teal)"></i><b data-k="Adentro · {i} (10)">Adentro</b></span></div>
-<p class="small mut">Distribución estándar tipo Hohner, trasladada a la afinación que elijas. Compara cada pito de tu Rehber con este mapa; si alguno no coincide, guíate por tu instrumento.</p>
-</div>
-<div class="side">
-<h3>Práctica animada</h3>
-<div class="ctrl"><select id="ex" aria-label="Ejercicio"></select><button id="play">▶ Reproducir</button></div>
-<label id="spdl" class="small">Velocidad: <span id="bpm">80</span> pulsos por minuto<input id="spd" type="range" min="50" max="140" value="80"></label>
-<ol class="steps small" id="tip"></ol>
-<p class="note">¿No suena? En el iPhone quita el modo silencio y sube el volumen.</p>
-</div></div>
-</div></section>
+<main id="main">
 
-<style>
-.th{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:start}@media(max-width:900px){.th{grid-template-columns:minmax(0,1fr)}}
-.rules{padding-left:20px;margin:0}.rules li{margin-bottom:8px}
-.escx,.chg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:12px}
-.esb,.chc{display:grid;gap:4px;text-align:left;padding:12px 14px;height:auto;border-radius:14px;background:var(--card);font-weight:400}
-.esb b{font:800 17px Archivo,sans-serif}.esb small,.chs{font-size:14px;color:var(--mut)}
-.chn{font:800 22px Archivo,sans-serif}.chn small{font:600 14px "Source Sans 3",sans-serif;color:var(--mut)}.chd{font-weight:700;font-size:14px}
-.mini{width:100%;max-width:220px;height:auto}.chc.on{border-color:var(--red);box-shadow:0 0 0 3px var(--red)}
-#pnow{font:800 22px Archivo,sans-serif;min-height:1.3em}
-.esct{font-size:15px}.esct th,.esct td{padding:8px 6px;white-space:nowrap}.esct th{font-size:13px}@media(max-width:600px){.esct{font-size:13.5px}.esct th,.esct td{padding:7px 3px}}
-</style>
-<section class="band alt" id="escalas"><div class="wrap th">
-<div>
-<h2>2. Las escalas diatónicas</h2>
-<p><b>Diatónico</b> quiere decir que cada hilera tiene las 7 notas de una escala mayor, sin las notas intermedias. Por eso cada hilera “está en un tono”: <span data-k="afuera {o}, en el medio {m} y adentro {i}.">afuera, en el medio y adentro.</span></p>
-<p>Toda escala mayor sigue la misma receta de distancias: <b>tono, tono, semitono, tono, tono, tono, semitono</b>. En el acordeón esa receta ya viene construida: solo sigues el patrón de botones y fuelle.</p>
+<!-- PLAN -->
+<section class="view" id="v-plan" data-view="plan" aria-labelledby="t-plan" hidden>
+<h1 class="sr-only" id="t-plan" tabindex="-1">Plan</h1>
+<div class="card hoy" id="hoy" aria-live="polite"></div>
+<div id="wkp"></div>
+<div id="weeks"></div>
+<table hidden><tbody id="planb"></tbody></table>
+</section>
+
+<!-- PRACTICAR -->
+<section class="view practice" id="v-practicar" data-view="practicar" aria-labelledby="t-practicar" hidden>
+<h1 class="sr-only" id="t-practicar" tabindex="-1">Practicar</h1>
+<div class="seg modes" role="tablist" aria-label="Qué practicar">
+<button role="tab" id="m-pitos" data-mode="pitos" aria-controls="p-pitos" aria-selected="true">Pitos</button><button role="tab" id="m-acordes" data-mode="acordes" aria-controls="p-acordes" aria-selected="false" tabindex="-1">Acordes</button><button role="tab" id="m-bajos" data-mode="bajos" aria-controls="p-bajos" aria-selected="false" tabindex="-1">Bajos</button>
+</div>
+
+<div class="mode" id="p-pitos" role="tabpanel" aria-labelledby="m-pitos">
+<div class="stage board" id="board">
+<div class="kbbox"><svg id="kbsvg" role="group" aria-label="Teclado de 31 pitos"></svg></div>
+<div class="hud">
+<div class="col">
+<div class="seg ink dirseg" role="group" aria-label="Dirección del fuelle"><button data-dir="c" aria-pressed="true">▸◂ Cerrando</button><button data-dir="a" aria-pressed="false">◂ ▸ Abriendo</button></div>
+</div>
+<div class="col">
+<div class="now" id="now" aria-live="polite">—</div>
+<div class="fuelle" id="fu" data-d="c" aria-hidden="true"><span id="fut">▸◂ Cerrando<small>empuja</small></span></div>
+<div class="dir" id="dir">Toca un pito o reproduce un ejercicio</div>
+<label id="spdl">Velocidad <span><b id="bpm">80</b> pulsos/min</span><input id="spd" type="range" min="50" max="140" value="80"></label>
+</div>
+<div class="col">
+<ol class="steps" id="tip"></ol>
+<p class="hint">¿No suena? En el iPhone quita el modo silencio y sube el volumen.</p>
+</div>
+</div>
+</div>
+<div class="dock"><select id="ex" aria-label="Ejercicio"></select><button id="play" class="cta">▶ Reproducir</button></div>
+</div>
+
+<div class="mode" id="p-acordes" role="tabpanel" aria-labelledby="m-acordes" hidden>
+<div class="stage stage-ch">
+<div id="pnow" aria-live="polite">—</div>
+<p class="chinfo" id="chinfo">Toca un acorde para oírlo con su bajo, o reproduce una progresión.</p>
+<div class="chg" id="chl"></div>
+</div>
+<div class="dock"><select id="prog" aria-label="Progresión"></select><button id="pplay" class="cta">▶ Tocar progresión</button></div>
+</div>
+
+<div class="mode" id="p-bajos" role="tabpanel" aria-labelledby="m-bajos" hidden>
+<div class="stage stage-bass">
+<div class="bass" id="bass" aria-label="12 bajos: arriba el acorde, abajo su bajo"></div>
+<div class="hud">
+<div class="seg ink dirseg" role="group" aria-label="Dirección del fuelle para los bajos"><button data-dir="c" aria-pressed="true">▸◂ Cerrando</button><button data-dir="a" aria-pressed="false">◂ ▸ Abriendo</button></div>
+<div class="beats" id="beats"></div>
+<div class="dir" id="rdir" aria-live="polite">—</div>
+<p class="hint">Cada par: arriba el acorde (borde oro), abajo su bajo. Debajo de la nota, lo que suena abriendo.</p>
+</div>
+</div>
+<div class="dock"><select id="aire" aria-label="Aire"><option value="paseo">Paseo (2/4 o 4/4) · bajo–acorde</option><option value="merengue">Merengue (6/8) · bajo–acorde–acorde</option><option value="puya">Puya (6/8, muy rápido) · bajo–acorde–acorde</option><option value="son">Son (2/4, lento, bajo marcado)</option></select><button id="rplay" class="cta">▶ Bajear</button></div>
+</div>
+</section>
+
+<!-- APRENDER -->
+<section class="view" id="v-aprender" data-view="aprender" aria-labelledby="t-aprender" hidden>
+<h1 class="sr-only" id="t-aprender" tabindex="-1">Aprender</h1>
+<div class="seg chips" role="tablist" aria-label="Temas" data-group="aprender">
+<button role="tab" data-sub="pitos">Pitos</button><button role="tab" data-sub="escalas">Escalas</button><button role="tab" data-sub="acordes">Acordes</button><button role="tab" data-sub="bajos">Bajos</button><button role="tab" data-sub="tecnica">Terceras y sextas</button><button role="tab" data-sub="aires">Aires</button>
+</div>
+
+<div class="sub" data-sub="pitos" role="tabpanel">
+<h2>Cada botón da dos notas</h2>
+<p>El diatónico suena distinto según el fuelle: <b>cerrando</b> (empujando) da una nota y <b>abriendo</b> (halando), otra.</p>
+<p><span data-k="La hilera de afuera está en {o}, la del medio en {m} y la de adentro, junto al fuelle, en {i}.">La hilera de afuera está en Sol, la del medio en Do y la de adentro, junto al fuelle, en Fa.</span> El botón 1 es el más cercano a tu barbilla.</p>
+<div class="legend"><span><i style="border-color:var(--row-o)"></i><b data-k="Afuera · {o} (10)">Afuera</b></span><span><i style="border-color:var(--row-m)"></i><b data-k="Medio · {m} (11)">Medio</b></span><span><i style="border-color:var(--row-i)"></i><b data-k="Adentro · {i} (10)">Adentro</b></span></div>
+<p class="small mut">Distribución estándar tipo Hohner, trasladada a la afinación que elijas. Compara cada pito de tu Rehber con este mapa; si alguno no coincide, guíate por tu instrumento.</p>
+<button class="cta" data-practice="pitos">▶ Abrir el teclado</button>
+</div>
+
+<div class="sub" data-sub="escalas" role="tabpanel" hidden>
+<h2>Las escalas diatónicas</h2>
+<p><b>Diatónico</b> quiere decir que cada hilera tiene las 7 notas de una escala mayor, sin notas intermedias. Cada hilera “está en un tono”: <span data-k="afuera {o}, en el medio {m} y adentro {i}.">afuera, en el medio y adentro.</span></p>
+<h3>Toca y mira cada escala</h3>
+<div class="list" id="escx"></div>
+<h3>Cómo funciona</h3>
+<p>Toda escala mayor sigue la misma receta: <b>tono, tono, semitono, tono, tono, tono, semitono</b>. En el acordeón ya viene armada: solo sigues el patrón de botones y fuelle.</p>
 <ul class="rules">
 <li>El patrón es igual en las tres hileras: botón 2 cerrando y abriendo, botón 3 cerrando y abriendo, botón 4 cerrando y abriendo.</li>
 <li><b>Ojo con el botón 5:</b> se invierte. La 7.ª nota sale <b>abriendo</b> y la 8.ª <b>cerrando</b>.</li>
@@ -108,65 +110,42 @@ ol.steps{padding-left:20px;margin:8px 0 0}ol.steps li{margin:4px 0}
 <li><span data-k="La escala menor relativa ({m6} menor) usa las mismas notas que {m}, pero empieza en {m6}.">La escala menor relativa usa las mismas notas que la mayor.</span></li>
 <li>Practica cada escala subiendo y bajando 5 veces, primero a 60 pulsos por minuto, sin cortar el sonido al cambiar el fuelle.</li>
 </ul>
-<h3 style="margin-top:20px">Toca y mira cada escala</h3>
-<div class="escx" id="escx"></div>
-</div>
-<div>
 <h3>El patrón, nota por nota</h3>
-<div style="overflow-x:auto"><table class="esct"><thead><tr><th>Grado</th><th>Botón</th><th>Fuelle</th><th>Afuera</th><th>Medio</th><th>Adentro</th><th>Paso</th></tr></thead><tbody id="escb"></tbody></table></div>
+<div class="tablewrap"><table class="esct"><thead><tr><th>Grado</th><th>Botón</th><th>Fuelle</th><th>Afuera</th><th>Medio</th><th>Adentro</th><th>Paso</th></tr></thead><tbody id="escb"></tbody></table></div>
 </div>
-</div></section>
 
-<section class="band" id="acordes"><div class="wrap">
-<h2>3. Los acordes</h2>
-<p style="max-width:75ch">Un acorde son tres notas que suenan juntas. En el diatónico es fácil: <b>cerrando, los botones 2‑3‑4 de cualquier hilera dan el acorde mayor de esa hilera</b> (las notas 1, 3 y 5 de su escala). Abriendo, los botones vecinos dan los acordes que lo acompañan: séptimas y menores. La mano derecha los usa para acompañar y rellenar; la mano izquierda ya los trae armados en los botones de acorde de los bajos (capítulo 4). Toca una tarjeta para oírla con su bajo.</p>
-<div class="chg" id="chl"></div>
-<h3 style="margin-top:24px">Progresiones: cómo se encadenan</h3>
-<p class="mut" style="max-width:75ch">Casi todos los vallenatos se mueven entre el acorde de la hilera, su séptima y el de la hilera vecina. La animación toca cada acorde dos veces con su bajo e ilumina la tarjeta.</p>
-<div class="ctrl"><select id="prog" aria-label="Progresión"></select><button id="pplay">▶ Tocar progresión</button></div>
-<div id="pnow" aria-live="polite">—</div>
-</div></section>
+<div class="sub" data-sub="acordes" role="tabpanel" hidden>
+<h2>Los acordes</h2>
+<p>Un acorde son tres notas que suenan juntas. En el diatónico es fácil: <b>cerrando, los botones 2‑3‑4 de cualquier hilera dan el acorde mayor de esa hilera</b> (las notas 1, 3 y 5 de su escala).</p>
+<p>Abriendo, los botones vecinos dan los acordes que lo acompañan: séptimas y menores. La mano derecha los usa para acompañar y rellenar; la mano izquierda ya los trae armados en los botones de acorde de los bajos.</p>
+<h3>Progresiones: cómo se encadenan</h3>
+<p class="mut">Casi todos los vallenatos se mueven entre el acorde de la hilera, su séptima y el de la hilera vecina. La animación toca cada acorde dos veces con su bajo e ilumina su tarjeta.</p>
+<div class="list" id="prl"></div>
+<button class="cta alt" data-practice="acordes">Ver los 8 acordes</button>
+</div>
 
-<style>
-.bass{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(6,auto);grid-auto-flow:column;gap:8px 18px;max-width:230px}.bass .bb:nth-child(even){margin-bottom:10px}
-.bb{aspect-ratio:1;border-radius:50%;border:3px solid var(--line);background:var(--pearl);display:grid;place-content:center;text-align:center;font:700 15px/1.15 Archivo,sans-serif;padding:4px;min-height:44px;transition:background .1s}
-.bb small{font:600 12px "Source Sans 3",sans-serif;color:var(--mut)}
-.bb.on{background:var(--gold);color:#1c1416}.bb.on small{color:#1c1416}
-.beats{display:flex;gap:8px;margin:12px 0}.beat{flex:1;height:52px;border-radius:10px;background:var(--card);border:1.5px solid var(--line);display:grid;place-items:center;font-weight:800}
-.beat.on{background:var(--red);color:#fff;border-color:var(--red)}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band alt" id="bajos"><div class="wrap two">
-<div>
-<h2>4. Los bajos: la mano izquierda</h2>
-<p>Tu acordeón tiene 12 bajos en dos hileras de 6. Van en pares: arriba el <b>acorde</b>, ya armado (a contratiempo) y abajo su <b>bajo</b> (nota grave, en el tiempo fuerte). También cambian con el fuelle. Cada botón muestra la nota cerrando y, debajo, la nota abriendo.</p>
-<div class="ctrl seg" role="group" aria-label="Dirección del fuelle para los bajos"><button data-dir="c" aria-pressed="true">Cerrando</button><button data-dir="a" aria-pressed="false">Abriendo</button></div>
-<div class="bass" id="bass"></div>
+<div class="sub" data-sub="bajos" role="tabpanel" hidden>
+<h2>Los bajos: la mano izquierda</h2>
+<p>Tu acordeón tiene 12 bajos en dos hileras de 6. Van en pares: arriba el <b>acorde</b>, ya armado (a contratiempo), y abajo su <b>bajo</b> (nota grave, en el tiempo fuerte). También cambian con el fuelle.</p>
 <p class="small mut"><span data-k="Distribución estándar tipo Hohner: {o}/{o5}, {m}/{o} y {i}/{m} en una hilera; {m3}/{m6} m, {m6}/{o5} m y {i4} en la otra.">Distribución estándar tipo Hohner.</span> Algunos acordeones hechos a pedido cambian; compruébalo tocando cada bajo.</p>
-</div>
-<div>
 <h3>Ejercicio de bajeo</h3>
 <p><span data-k="Dos compases &lt;b&gt;cerrando&lt;/b&gt; en {m} y dos &lt;b&gt;abriendo&lt;/b&gt; en {o}, con los mismos botones.">Dos compases cerrando y dos abriendo, con los mismos botones.</span> Es el movimiento base de casi todo paseo. Empieza lento; en las grabaciones va bastante más rápido.</p>
-<div class="ctrl"><select id="aire" aria-label="Aire"><option value="paseo">Paseo (2/4 o 4/4) · bajo–acorde</option><option value="merengue">Merengue (6/8) · bajo–acorde–acorde</option><option value="puya">Puya (6/8, muy rápido) · bajo–acorde–acorde</option><option value="son">Son (2/4, lento, bajo marcado)</option></select><button id="rplay">▶ Bajear</button></div>
-<div class="beats" id="beats"></div>
-<div class="dir" id="rdir" aria-live="polite">—</div>
+<div class="list" id="airl"></div>
+<button class="cta alt" data-practice="bajos">Ver los 12 bajos</button>
 </div>
-</div></section>
 
-<section class="band" id="tecnica"><div class="wrap th">
-<div>
-<h2>5. Terceras, sextas y pentatónica</h2>
-<p>Las escalas no son solo calentamiento: de ellas salen los adornos y los pases. Cuando tocas <b>dos pitos a la vez</b> (dobles notas), empiezas a sonar como acordeonero.</p>
+<div class="sub" data-sub="tecnica" role="tabpanel" hidden>
+<h2>Terceras, sextas y pentatónica</h2>
+<p>De las escalas salen los adornos y los pases. Cuando tocas <b>dos pitos a la vez</b> (dobles notas), empiezas a sonar como acordeonero.</p>
+<h3>Toca y mira cada ejercicio</h3>
+<div class="list" id="tecx"></div>
+<h3>Qué es cada cosa</h3>
 <ul class="rules">
 <li><b>Tercera:</b> dos notas separadas por una nota de la escala. <span data-k="Ej.: {m} y {m3}.">Ej.: Do y Mi.</span> En el diatónico, dos botones contiguos con el mismo fuelle suelen darla.</li>
 <li><b>Ojo:</b> no siempre. <span data-k="En el medio, abriendo, los botones 4 y 5 dan {m6} y {m7}: una segunda, no una tercera.">En el medio, abriendo, los botones 4 y 5 dan una segunda.</span></li>
 <li><b>Sexta:</b> la tercera invertida. Cerrando, saltar un botón en la misma hilera da una sexta.</li>
 <li><b>Pentatónica:</b> la escala de 5 notas (sin la 4.ª ni la 7.ª). Es la base de muchos adornos; la mayor y su menor relativa usan los mismos botones.</li>
 </ul>
-<h3 style="margin-top:20px">Toca y mira cada ejercicio</h3>
-<div class="escx" id="tecx"></div>
-</div>
-<div>
 <h3>Entender la canción, no copiarla</h3>
 <p>Antes de copiar botones de un tutorial, hazte tres preguntas:</p>
 <ol class="rules">
@@ -176,61 +155,66 @@ ol.steps{padding-left:20px;margin:8px 0 0}ol.steps li{margin:4px 0}
 </ol>
 <p><span data-k="Anota la intro como «{m} – {o} – {m}, terceras bajando», no como una lista de números.">Anota la intro con acordes y tipo de adorno, no como una lista de números.</span> Así, cuando el tutorial cambia un botón, sabes por qué, y puedes tocar la misma idea en otra posición o en otro tono.</p>
 </div>
-</div></section>
 
-<style>
-table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-family:Archivo,sans-serif;font-size:15px}td:first-child{white-space:nowrap;font-weight:700}
-@media(max-width:600px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5.5em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:5em;margin-inline-start:-5.5em;font-weight:600;color:var(--mut)}#plan .stack td:first-child{padding-inline-start:0;font:800 18px Archivo,sans-serif}#plan .stack td:first-child::before{content:'Semana ';float:none;margin:0;width:auto;color:inherit}}
-.wk{border:1px solid var(--line);border-radius:16px;background:var(--card);margin-bottom:12px}
-.wk summary{list-style:none;cursor:pointer;padding:16px;display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:44px}.wk summary::-webkit-details-marker{display:none}
-.wk summary h3{margin:0;font-size:19px}.wk[open] summary{border-bottom:1px solid var(--line)}.pg{font-weight:700;color:var(--teal);white-space:nowrap}
-.wkb{padding:4px 16px 16px;max-width:80ch}.wkb h4{margin:16px 0 6px;font:800 16px Archivo,sans-serif}.wkb p{margin:6px 0}
-.rt{padding-left:20px;margin:0}.rt li{margin:3px 0}
-.exl{list-style:none;padding:0;margin:0;counter-reset:ex}.exl li{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
-.exl input{width:26px;height:26px;accent-color:var(--teal);flex:none;margin:0}.exl .tx{flex:1;cursor:pointer}
-.exl .go{flex:none;min-height:44px;font:600 14px "Source Sans 3",sans-serif;padding:0 12px;border-radius:10px;border:1.5px solid var(--red);color:var(--red);background:var(--card);display:inline-flex;align-items:center;text-decoration:none}
-.exl .done .tx{text-decoration:line-through;color:var(--mut)}.sig{background:var(--alt);border-radius:10px;padding:10px 12px;margin-top:12px!important}
-#wkp{font-weight:700}.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:8px 0 18px}.bar i{display:block;height:100%;background:var(--teal);transition:width .3s}
-#back{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:5;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:0 20px;box-shadow:0 4px 14px #0005}
-</style>
-<section class="band" id="plan"><div class="wrap">
-<h2>6. Plan de 9 semanas (20–30 min al día)</h2>
-<p style="max-width:75ch">Cada semana trae su meta, lo que debes entender, una rutina diaria de 20 minutos y los ejercicios en orden. Toca <b>▶ Practicar</b> para abrir el ejercicio animado y, al terminar, <b>↩ Volver a la semana</b>. Marca cada ejercicio cuando te salga limpio: tu avance se guarda en este teléfono.</p>
-<div id="wkp"></div>
-<div id="weeks"></div>
-<table hidden><tbody id="planb"></tbody></table>
-</div></section>
-
-<style>.aires{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.aire{border-top:4px solid var(--red);padding-top:12px}</style>
-<section class="band alt" id="aires"><div class="wrap">
-<h2>7. Los cuatro aires del vallenato</h2>
+<div class="sub" data-sub="aires" role="tabpanel" hidden>
+<h2>Los cuatro aires del vallenato</h2>
 <div class="aires" id="airesl"></div>
-</div></section>
+</div>
+</section>
 
-<style>.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}.vid{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;min-height:44px}.vid:hover{border-color:var(--red)}.vid b{display:block;font-family:Archivo,sans-serif;margin-bottom:4px}.vid span{font-size:14px;color:var(--mut)}.song span{display:block;margin-top:3px}.song .af b{display:inline;color:var(--ink);font-family:inherit;margin:0}.song em{font-style:normal}.vid .ok{color:var(--teal);font-weight:700}.vid .warn{color:var(--goldt);font-weight:700}.vid .tag{display:inline-block;color:var(--red);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}</style>
-<section class="band" id="videos"><div class="wrap">
-<h2>8. Clases en video, en orden</h2>
-<p class="mut">Se abren en YouTube. Sigue el orden: postura, escalas, bajos y acordes. Cada canal numera los botones a su manera: al empezar, quédate con uno solo. El de escalas (paso 2) y el de bajos básicos (primer video del paso 3) son del mismo profesor.</p>
-<div class="vids" id="vl"></div>
-</div></section>
-
-<section class="band alt" id="canciones"><div class="wrap">
-<h2>9. Tutoriales de vallenatos</h2>
-<p class="mut">Ordenadas de menor a mayor complejidad. Cada una indica la afinación del acordeón en la grabación original y la del tutorial. Si no coincide con la tuya, los números de botón sirven igual, pero sonará en otro tono.</p>
+<!-- CANCIONES -->
+<section class="view" id="v-canciones" data-view="canciones" aria-labelledby="t-canciones" hidden>
+<h1 class="sr-only" id="t-canciones" tabindex="-1">Canciones</h1>
+<div class="seg chips" role="tablist" aria-label="Videos" data-group="canciones">
+<button role="tab" data-sub="vallenatos">Vallenatos</button><button role="tab" data-sub="clases">Clases en video</button>
+</div>
+<div class="sub" data-sub="vallenatos" role="tabpanel">
+<p class="lede">De menor a mayor dificultad. Cada una indica la afinación de la grabación y la del tutorial. Si no coincide con la tuya, los números de botón sirven igual, pero sonará en otro tono.</p>
 <div class="vids" id="sl"></div>
-</div></section>
+</div>
+<div class="sub" data-sub="clases" role="tabpanel" hidden>
+<p class="lede">Síguelas en orden: postura, escalas, bajos y acordes. Cada canal numera los botones a su manera: al empezar, quédate con uno. El de escalas (paso 2) y el de bajos básicos (primer video del paso 3) son del mismo profesor.</p>
+<div class="vids" id="vl"></div>
+</div>
+</section>
 
-<style>.tips{columns:2 320px;column-gap:40px}.tips li{break-inside:avoid;margin-bottom:10px}</style>
-<section class="band" id="consejos"><div class="wrap">
-<h2>10. Consejos para tu acordeón MIDI</h2>
+<!-- MÁS -->
+<section class="view" id="v-mas" data-view="mas" aria-labelledby="t-mas" hidden>
+<h1 class="sr-only" id="t-mas" tabindex="-1">Más</h1>
+<div class="stack">
+<div class="card">
+<h2>Tu afinación</h2>
+<p class="mut small">La guía viene en <b>Sol‑Do‑Fa (GCF)</b>. Si tu acordeón está en otra, elígela y todo se adapta: pitos, bajos y ejercicios.</p>
+<label class="afbig">Afinación de tu acordeón<select class="afin" aria-label="Afinación de tu acordeón (ajustes)"></select></label>
+<h3>Empieza aquí</h3>
+<ol class="start"><li>Pon tu acordeón en la misma afinación (en el Rehber, con el botón de afinación).</li><li data-k="Escucha la escala de {m} en la animación.">Escucha la escala en la animación.</li><li>Repítela en tu acordeón, lento, tres veces.</li></ol>
+<button id="go" class="cta">▶ Escuchar la primera escala</button>
+</div>
+<div class="card">
+<h2>¿No suena?</h2>
+<p class="small" style="margin:0">En el iPhone quita el modo silencio y sube el volumen. El sonido empieza después de tu primer toque en la pantalla.</p>
+</div>
+<div class="card">
+<h2>Consejos para tu acordeón MIDI</h2>
 <ul class="tips" id="tipsl"></ul>
+</div>
 <p class="small mut">La distribución de pitos y bajos corresponde al estándar Sol‑Do‑Fa; las melodías de práctica (Estrellita, Himno a la alegría) son de dominio público. Las canciones vallenatas se aprenden con los tutoriales enlazados.</p>
-</div></section>
+</div>
+</section>
+</main>
 
-<button id="back" hidden>↩ Volver</button>
+<nav class="tabs" aria-label="Secciones">
+<a href="#plan" data-tab="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15.2l2 2 4-4"/></svg>Plan</a>
+<a href="#practicar" data-tab="practicar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.6v6.8l5.6-3.4z" fill="currentColor"/></svg>Practicar</a>
+<a href="#aprender" data-tab="aprender"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5v13"/></svg>Aprender</a>
+<a href="#canciones" data-tab="canciones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5.5l11-2V16"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>Canciones</a>
+<a href="#mas" data-tab="mas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="18.5" cy="12" r="1.3" fill="currentColor"/></svg>Más</a>
+</nav>
+
 <script src="core.js"></script>
 <script src="content.js"></script>
 <script src="teoria.js"></script>
 <script src="weeks.js"></script>
 <script src="tecnica.js"></script>
+<script src="app.js"></script>
 </body></html>
