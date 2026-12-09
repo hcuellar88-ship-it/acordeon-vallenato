@@ -1,9 +1,9 @@
 /* Estructura de app: pestañas por hash, sub-pestañas, modos de Practicar y saltos con regreso.
-   Se carga al final: usa EX, PROG, WK, DONE, timer, ptm, rt, WB… ya definidos por los otros archivos. */
+   Se carga al final: usa EX, PROG, WK, DONE, seqStop, setLH, setBpm… ya definidos por los otros archivos. */
 const VIEWS=['plan','practicar','aprender','canciones','mas'],TT={plan:'Plan',practicar:'Practicar',aprender:'Aprender',canciones:'Canciones',mas:'Más'};
 const mainEl=$('main'),SCR={},sget=k=>{try{return localStorage.getItem(k)}catch(e){return null}},sset=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 let cur=null,mode='pitos',origin=null;
-function stopAll(){if(timer)stop();if(ptm)$('pplay').click();if(rt)$('rplay').click()}
+function stopAll(){seqStop()}
 
 function show(v,o={}){if(!VIEWS.includes(v))v='plan';if(v===cur){if(o.top)mainEl.scrollTop=0;updBack();return}
 if(cur){SCR[cur]=mainEl.scrollTop;if(cur==='practicar')stopAll()}
@@ -36,9 +36,9 @@ document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.data
 
 /* Abrir algo en Practicar (sin scroll) y recordar de dónde vino */
 function practice(sp,org){ctx();stopAll();origin=org||null;
-if(sp.ex!==undefined){setMode('pitos');sel.value=sp.ex;showTip();WB=sp.mb?+sp.ex:null;bk=0}
-else if(sp.pr!==undefined){setMode('acordes');$('prog').value=sp.pr}
-else if(sp.aire){setMode('bajos');$('aire').value=sp.aire;drawBeats()}
+if(sp.ex!==undefined){setMode('pitos');sel.value=typeof sp.ex==='string'?exi(sp.ex):sp.ex;if(sp.lh)setLH(sp.lh);showTip();setBpm('spd',sp.bpm)}
+else if(sp.pr!==undefined){setMode('acordes');$('prog').value=sp.pr;setBpm('spdc',sp.bpm)}
+else if(sp.aire){setMode('bajos');$('aire').value=sp.aire;drawBeats();setBpm('spdb',sp.bpm||AIRES[sp.aire].v)}
 else setMode(sp.mode||mode);
 go('practicar',{top:1,keep:1});
 const run=sp.ex!==undefined?()=>{if(!timer)start()}:sp.pr!==undefined?()=>{if(!ptm)$('pplay').click()}:sp.aire?()=>{if(!rt)$('rplay').click()}:null;
